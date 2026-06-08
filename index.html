@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jim Chen — AI Dev Workflow & Multi-Agent Automation</title>
+<meta name="description" content="Senior software engineer & tech lead. I set up AI multi-agent development workflows on Claude Code and train your team to ship faster.">
+<style>
+  :root{
+    --bg:#0d1117; --bg-soft:#161b22; --card:#1c2230; --line:#2a3242;
+    --fg:#e6edf3; --muted:#9aa7b8; --accent:#4f8cff; --accent-2:#6ee7b7;
+    --radius:14px; --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg);color:var(--fg);line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .muted{color:var(--muted)}
+  .accent{color:var(--accent)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+    background:rgba(13,17,23,.72);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-size:.95rem}
+  .nav-links a:hover{color:var(--accent)}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.95rem;
+    border:1px solid transparent;transition:.18s;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#3b7bf0;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--fg)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1100px 480px at 78% -10%,rgba(79,140,255,.16),transparent 60%)}
+  .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;font-weight:800;letter-spacing:-.5px;max-width:18ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{margin-top:22px;font-size:1.15rem;color:var(--muted);max-width:60ch}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .stats{margin-top:48px;display:flex;gap:42px;flex-wrap:wrap}
+  .stat .n{font-size:1.7rem;font-weight:800}
+  .stat .l{font-size:.85rem;color:var(--muted)}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-title{font-size:1.7rem;font-weight:800;letter-spacing:-.3px}
+  .sec-sub{color:var(--muted);margin-top:10px;max-width:62ch}
+
+  /* services */
+  .grid{display:grid;gap:20px;margin-top:38px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.18s}
+  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .card .tag{font-size:.78rem;color:var(--accent-2);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .card h3{font-size:1.2rem;margin:10px 0 6px}
+  .card .price{font-size:1.45rem;font-weight:800;margin:4px 0 14px}
+  .card .price small{font-size:.85rem;color:var(--muted);font-weight:500}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.95rem;color:var(--muted)}
+  .card li{position:relative;padding-left:22px}
+  .card li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+  .ribbon{outline:2px solid var(--accent)}
+
+  /* autoflow */
+  .two{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:34px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .pill{font-size:.84rem;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted)}
+  .feature li{margin:0 0 12px;padding-left:26px;position:relative;color:var(--muted)}
+  .feature li::before{content:"✓";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+  .feature li b{color:var(--fg);font-weight:600}
+
+  /* work */
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+  @media(max-width:640px){.work{grid-template-columns:1fr}}
+  .work a.card{display:block}
+  .work .k{font-size:.78rem;color:var(--accent-2);text-transform:uppercase;letter-spacing:.05em}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  form{display:flex;flex-direction:column;gap:14px}
+  label{font-size:.85rem;color:var(--muted)}
+  input,textarea{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--fg);font:inherit;font-size:.95rem;margin-top:6px}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:120px}
+  .contact-side a{color:var(--accent);word-break:break-all}
+  .contact-side p{margin-bottom:14px;color:var(--muted)}
+
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Jim <span>Chen</span></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#autoflow">Autoflow</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-primary">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI Dev Workflow · Multi-Agent Automation</span>
+    <h1>I help engineering teams ship faster with <em>AI agents</em>.</h1>
+    <p class="lead">Senior software engineer & tech lead (10+ years). I set up
+      multi-agent development workflows on Claude Code — spec, design, code,
+      review, testing, deploy — and train your team to run them. You get more
+      shipped, with consistent quality gates.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Let's talk</a>
+      <a href="#services" class="btn btn-ghost">See how I help</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">10+ yrs</div><div class="l">Backend & platform engineering</div></div>
+      <div class="stat"><div class="n">12 agents</div><div class="l">Full-SDLC automation system</div></div>
+      <div class="stat"><div class="n">5M+ users</div><div class="l">Systems shipped to production</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-title">How I can help</div>
+    <p class="sec-sub">Start small and prove the value, then scale up. Each
+      engagement is fixed-scope and outcome-focused.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="tag">Starter</div>
+        <h3>AI Workflow Starter</h3>
+        <div class="price">$650 <small>/ ~5 days</small></div>
+        <ul>
+          <li>Map your stack & one target workflow</li>
+          <li>Set up a working multi-agent flow</li>
+          <li>Live demo on a real task</li>
+          <li>Walkthrough video + runbook</li>
+        </ul>
+      </div>
+      <div class="card ribbon">
+        <div class="tag">Most popular</div>
+        <h3>Team Setup + Training</h3>
+        <div class="price">$2,500 <small>/ 2–3 weeks</small></div>
+        <ul>
+          <li>Up to 3 core workflows, tailored to your stack</li>
+          <li>2 recorded team training sessions</li>
+          <li>Process & CI integration guidance</li>
+          <li>2 weeks of async support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">Premium</div>
+        <h3>Full Onboarding</h3>
+        <div class="price">from $8,000</div>
+        <ul>
+          <li>Autoflow across your full SDLC</li>
+          <li>Hands-on: I work alongside your team</li>
+          <li>Custom agents for your domain</li>
+          <li>Internal-use license + maintenance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOFLOW -->
+<section id="autoflow">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="sec-title">Autoflow — an AI dev team in a box</div>
+        <p class="sec-sub">A 12-agent system on Claude Code that runs a complete
+          software development lifecycle to FAANG-level engineering standards —
+          from idea to shipped product.</p>
+        <div class="pill-row">
+          <span class="pill">Product / PRD</span>
+          <span class="pill">Design / UX</span>
+          <span class="pill">Architecture</span>
+          <span class="pill">Frontend</span>
+          <span class="pill">Backend</span>
+          <span class="pill">Mobile</span>
+          <span class="pill">Security</span>
+          <span class="pill">Code Review</span>
+          <span class="pill">Testing</span>
+          <span class="pill">DevOps</span>
+        </div>
+      </div>
+      <div>
+        <ul class="feature">
+          <li><b>One orchestrator, eleven specialists.</b> Requirements → design → architecture → build → review → test → deploy.</li>
+          <li><b>Quality gates built in.</b> Every change is reviewed and tested before it moves forward.</li>
+          <li><b>Fits your stack.</b> Configured around your codebase, conventions, and process.</li>
+          <li><b>Your team learns it.</b> Hands-on setup and training, not a download you decode alone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-title">About me</div>
+    <p class="sec-sub">
+      I'm Jim (Chih-Lin) Chen, a senior software engineer and tech lead based in
+      Taipei. Over 10+ years I've designed and scaled high-traffic backend and
+      platform systems — building services for 5M+ users, handling 2,500+
+      requests/sec, productionizing Kubernetes systems that cut server cost ~30%,
+      and refactoring critical workflows for reliability. I've led cross-team
+      projects end to end and I'm a polyglot engineer (Python, Java, PHP,
+      JavaScript, C/C++) across backend, frontend (React/Vue), and mobile
+      (Flutter / React Native). M.S. in Computer Science, National Tsing Hua
+      University.
+    </p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-title">Selected work</div>
+    <p class="sec-sub">Products I've designed and built (backend + mobile).</p>
+    <div class="work">
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.fanfanlabs.fanfan" target="_blank" rel="noopener">
+        <div class="k">Mobile · Flutter · Real-time</div>
+        <h3>FanFan</h3>
+        <p class="muted">A fan-to-celebrity video-chat app — real-time chat,
+          media, authentication, and premium subscriptions. Flutter front end with
+          a Python backend.</p>
+      </a>
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.sniffyapp" target="_blank" rel="noopener">
+        <div class="k">Mobile · React Native</div>
+        <h3>Sniffy</h3>
+        <p class="muted">A dog-training app — backend services, system
+          architecture, and a cross-platform mobile app built with React Native.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-title">Let's talk</div>
+    <p class="sec-sub">Have a workflow you'd like to automate, or a team you want
+      to level up? Send a note — I read every message.</p>
+    <div class="contact-grid">
+      <!-- Replace the href below with your Google Form link:
+           1. Create a Google Form (see the question list you were given)
+           2. Click "Send" -> link icon -> copy the URL (optionally "shorten")
+           3. Paste it into BOTH hrefs marked GOOGLE_FORM_URL below
+           The "Email me directly" button works immediately as a fallback. -->
+      <div class="card">
+        <div class="tag">2-minute form</div>
+        <h3>Tell me what you need</h3>
+        <p class="muted" style="margin:6px 0 18px">A few quick questions about
+          your team and what you'd want help with. It also helps me build the
+          right thing — your input directly shapes what I create next.</p>
+        <a href="GOOGLE_FORM_URL" target="_blank" rel="noopener" class="btn btn-primary">Open the form</a>
+      </div>
+      <div class="contact-side">
+        <p>Prefer email?</p>
+        <p><a href="mailto:jim800121.chen@gmail.com?subject=AI%20Dev%20Workflow%20Inquiry">jim800121.chen@gmail.com</a></p>
+        <p style="margin-top:24px">Based in Taipei, Taiwan (GMT+8). I work fully
+          async and collaborate across time zones.</p>
+        <p>
+          <a href="mailto:jim800121.chen@gmail.com?subject=AI%20Dev%20Workflow%20Inquiry" class="btn btn-ghost">Email me directly</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Chih-Lin (Jim) Chen · AI Dev Workflow &amp; Multi-Agent Automation</div>
+</footer>
+
+</body>
+</html>
